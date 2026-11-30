@@ -72,6 +72,9 @@ ALLOWED_HOSTS = [
     for host in os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
     if host.strip()
 ]
+for variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    if vercel_host := os.environ.get(variable):
+        ALLOWED_HOSTS.append(vercel_host)
 
 
 # Application definition
@@ -135,6 +138,8 @@ if database_url := os.environ.get("DATABASE_URL"):
     import dj_database_url
 
     DATABASES["default"] = dj_database_url.parse(database_url)
+elif env_bool("VERCEL", default=False):
+    raise RuntimeError("DATABASE_URL is required on Vercel.")
 
 
 # Password validation
