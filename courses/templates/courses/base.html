@@ -192,6 +192,8 @@
                     <button type="submit" class="btn btn-ghost" style="padding: 4px 10px; font-size: 0.8rem;">Log Out</button>
                 </form>
             </div>
+        {% else %}
+            <a class="btn btn-secondary btn-sm" href="https://resulta-portfolio.vercel.app/#work">&larr; Back to Portfolio</a>
         {% endif %}
     </header>
 
@@ -227,6 +229,9 @@
     </main>
 
     <footer class="footer">
+        {% if user.is_authenticated %}
+            <a class="btn btn-secondary btn-sm" href="https://resulta-portfolio.vercel.app/#work">&larr; Back to Portfolio</a>
+        {% endif %}
         <p>StudyQuest &copy; 2026 — AI-Powered Gamified Learning Platform</p>
     </footer>
 
