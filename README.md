@@ -297,6 +297,7 @@ DJANGO_SECRET_KEY   # required — app refuses to start without it when DEBUG is
 GEMINI_API_KEY      # required for AI course generation
 DEBUG               # True for local development, False (or unset) when deployed
 ALLOWED_HOSTS       # comma-separated; defaults to 127.0.0.1,localhost
+DATABASE_URL        # PostgreSQL URL for deployment; leave unset for local SQLite
 ```
 
 Generate a secret key with:

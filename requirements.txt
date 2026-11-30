@@ -1,5 +1,7 @@
 # Core framework
 Django>=5.2,<6.0
+dj-database-url>=3,<4
+psycopg[binary]>=3.2,<4
 
 # Schema validation for AI-generated course structures (courses/schemas.py)
 pydantic>=2.7,<3.0
